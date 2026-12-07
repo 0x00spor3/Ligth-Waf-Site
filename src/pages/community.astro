@@ -7,6 +7,7 @@ import Footer from "../components/Footer.astro";
 import {
   REPO,
   ISSUES,
+  DISCORD,
   CONTRIBUTING,
   CODE_OF_CONDUCT,
   SECURITY_POLICY,
@@ -39,11 +40,12 @@ const ways = [
       <h1>Built in the open. <span class="accent">Join in</span>.</h1>
       <p class="lede">
         Light WAF is developed on GitHub under Apache-2.0. Issues, pull requests, detection rules and
-        documentation fixes are all welcome.
+        documentation fixes are all welcome, and questions are too: ask them on Discord.
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href={REPO}>View on GitHub</a>
         <a class="btn btn-ghost" href={CONTRIBUTING}>How to contribute</a>
+        <a class="btn btn-ghost" href={DISCORD}>Join the Discord</a>
       </div>
     </div>
   </header>
@@ -84,7 +86,7 @@ const ways = [
       </div>
       <p class="perf-note">
         <b>Supply chain.</b> GitHub Actions pinned to commit SHAs and image bases to digests, kept
-        fresh by Dependabot; CodeQL and fuzzing on every change; every container image gated on a
+        fresh by Dependabot; CodeQL, fuzzing and an adversarial bypass search on every change; every container image gated on a
         vulnerability scan and signed with Sigstore, release assets with SLSA provenance. The
         repository's practices are graded continuously by OpenSSF Scorecard, and the project meets
         the OpenSSF Best Practices criteria.
