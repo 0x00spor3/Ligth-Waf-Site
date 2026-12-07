@@ -3,7 +3,7 @@
 // Shared site constants. Light WAF is one open-source repository (Apache-2.0): the core and the
 // at-scale components live in the same workspace and ship on the same version.
 
-export const VERSION = "1.0.4";
+export const VERSION = "1.0.5";
 
 export const REPO = "https://github.com/0x00spor3/Light-WAF";
 /** A file on the default branch of the repository. */
@@ -17,6 +17,7 @@ export const CODE_OF_CONDUCT = repoFile("CODE_OF_CONDUCT.md");
 export const SECURITY_POLICY = repoFile("SECURITY.md");
 export const LICENSE = repoFile("LICENSE");
 export const ISSUES = `${REPO}/issues`;
+export const DISCORD = "https://discord.gg/dAxagGvEXa";
 export const SECURITY_ADVISORY = `${REPO}/security/advisories/new`;
 /** OpenSSF Scorecard: the repository's supply-chain grade, and its badge. */
 export const SCORECARD = "https://scorecard.dev/viewer/?uri=github.com/0x00spor3/Light-WAF";
