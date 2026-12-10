@@ -1,6 +1,6 @@
 {
   "env": {
-    "run_id": "20261124T084622Z",
+    "run_id": "20261210T085509Z",
     "rate": "250",
     "connections": "64",
     "duration": "30s",
@@ -10,13 +10,13 @@
     "loadgen_cpus": "3-5",
     "docker": "29.9.2 linux/amd64",
     "host_cpus": "16",
-    "host_mem_bytes": "16728842240",
+    "host_mem_bytes": "16728846336",
     "kernel": "6.18.58.1-microsoft-standard-WSL2",
     "os": "Docker Desktop",
     "cpu_model": "AMD Ryzen 7 5800X 8-Core Processor",
     "image.backend": "nginx:1.27.5-alpine sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea",
-    "image.lightwaf": "ghcr.io/0x00spor3/waf-enterprise:1.0.4 sha256:d72f654b1bd9be6eee09e717633b3e84096db90d06b32613fa9201181a6ecd06",
-    "image.lightwaf-strict": "ghcr.io/0x00spor3/waf-enterprise:1.0.4 sha256:d72f654b1bd9be6eee09e717633b3e84096db90d06b32613fa9201181a6ecd06",
+    "image.lightwaf": "ghcr.io/0x00spor3/waf-enterprise:1.0.6 sha256:71556ff20356759caae406064801b402f26e2116a17b4cd46fb1bcda57e4a4da",
+    "image.lightwaf-strict": "ghcr.io/0x00spor3/waf-enterprise:1.0.6 sha256:71556ff20356759caae406064801b402f26e2116a17b4cd46fb1bcda57e4a4da",
     "image.modsec-pl1": "owasp/modsecurity-crs:4.30.0-nginx-202610051210 sha256:c771ea3ed89693745988aca1987f4383d9fa5567388d59f2e80388c314515fe3",
     "image.modsec-pl2": "owasp/modsecurity-crs:4.30.0-nginx-202610051210 sha256:c771ea3ed89693745988aca1987f4383d9fa5567388d59f2e80388c314515fe3",
     "image.modsec-strict": "owasp/modsecurity-crs:4.30.0-nginx-202610051210 sha256:c771ea3ed89693745988aca1987f4383d9fa5567388d59f2e80388c314515fe3",
@@ -27,12 +27,12 @@
     "direct": {
       "attack": {
         "fixed": {
-          "rps": 250.0180177712704,
+          "rps": 250.01979038633758,
           "success_rate": 1.0,
-          "p50_ms": 0.123915,
-          "p90_ms": 0.134846,
-          "p99_ms": 0.218824,
-          "p999_ms": 0.430487,
+          "p50_ms": 0.113089,
+          "p90_ms": 0.13211399999999998,
+          "p99_ms": 0.199589,
+          "p999_ms": 0.377376,
           "status_codes": {
             "200": 7500
           },
@@ -41,58 +41,28 @@
           }
         },
         "max": {
-          "rps": 52260.39742751664,
+          "rps": 52313.1685600589,
           "success_rate": 1.0,
-          "p50_ms": 1.214869,
-          "p90_ms": 1.302407,
-          "p99_ms": 1.509143,
-          "p999_ms": 2.299637,
+          "p50_ms": 1.21275,
+          "p90_ms": 1.298307,
+          "p99_ms": 1.4782199999999999,
+          "p999_ms": 2.2252140000000002,
           "status_codes": {
-            "200": 1567938
+            "200": 1569532
           },
           "errors": {
-            "aborted due to deadline": 62
+            "aborted due to deadline": 64
           }
         }
       },
       "clean-get": {
         "fixed": {
-          "rps": 250.22208827761952,
+          "rps": 250.02158004387488,
           "success_rate": 1.0,
-          "p50_ms": 0.12102,
-          "p90_ms": 0.134482,
-          "p99_ms": 0.211852,
-          "p999_ms": 0.390099,
-          "status_codes": {
-            "200": 7500
-          },
-          "errors": {
-            "aborted due to deadline": 7
-          }
-        },
-        "max": {
-          "rps": 51016.699151069464,
-          "success_rate": 1.0,
-          "p50_ms": 1.243039,
-          "p90_ms": 1.3403040000000002,
-          "p99_ms": 1.634153,
-          "p999_ms": 2.4459619999999997,
-          "status_codes": {
-            "200": 1530615
-          },
-          "errors": {
-            "aborted due to deadline": 62
-          }
-        }
-      },
-      "clean-post": {
-        "fixed": {
-          "rps": 250.02421389181686,
-          "success_rate": 1.0,
-          "p50_ms": 0.121894,
-          "p90_ms": 0.140457,
-          "p99_ms": 0.22819299999999998,
-          "p999_ms": 0.44095799999999996,
+          "p50_ms": 0.11994099999999999,
+          "p90_ms": 0.140803,
+          "p99_ms": 0.220582,
+          "p999_ms": 0.406437,
           "status_codes": {
             "200": 7500
           },
@@ -101,17 +71,47 @@
           }
         },
         "max": {
-          "rps": 52018.479094705304,
+          "rps": 51960.06589550919,
           "success_rate": 1.0,
-          "p50_ms": 1.182115,
-          "p90_ms": 1.29561,
-          "p99_ms": 2.302123,
-          "p999_ms": 2.774669,
+          "p50_ms": 1.2176660000000001,
+          "p90_ms": 1.31295,
+          "p99_ms": 1.610114,
+          "p999_ms": 2.385805,
           "status_codes": {
-            "200": 1560708
+            "200": 1558899
           },
           "errors": {
-            "aborted due to deadline": 63
+            "aborted due to deadline": 61
+          }
+        }
+      },
+      "clean-post": {
+        "fixed": {
+          "rps": 250.0494244002524,
+          "success_rate": 1.0,
+          "p50_ms": 0.124251,
+          "p90_ms": 0.148584,
+          "p99_ms": 0.245688,
+          "p999_ms": 0.479489,
+          "status_codes": {
+            "200": 7500
+          },
+          "errors": {
+            "aborted due to deadline": 2
+          }
+        },
+        "max": {
+          "rps": 52263.151080699536,
+          "success_rate": 1.0,
+          "p50_ms": 1.176485,
+          "p90_ms": 1.294637,
+          "p99_ms": 2.265215,
+          "p999_ms": 2.979888,
+          "status_codes": {
+            "200": 1568025
+          },
+          "errors": {
+            "aborted due to deadline": 64
           }
         }
       }
@@ -119,12 +119,12 @@
     "lightwaf-strict": {
       "attack": {
         "fixed": {
-          "rps": 250.01982319549518,
+          "rps": 250.01651993904844,
           "success_rate": 1.0,
-          "p50_ms": 0.205271,
-          "p90_ms": 0.23116799999999998,
-          "p99_ms": 0.32401599999999997,
-          "p999_ms": 0.70752,
+          "p50_ms": 0.20311099999999999,
+          "p90_ms": 0.21903,
+          "p99_ms": 0.327206,
+          "p999_ms": 0.6260060000000001,
           "status_codes": {
             "403": 7500
           },
@@ -133,14 +133,14 @@
           }
         },
         "max": {
-          "rps": 20244.95135324975,
+          "rps": 21856.570253050668,
           "success_rate": 1.0,
-          "p50_ms": 3.2184700000000004,
-          "p90_ms": 4.37038,
-          "p99_ms": 5.2156329999999995,
-          "p999_ms": 6.857129,
+          "p50_ms": 3.005348,
+          "p90_ms": 4.049035,
+          "p99_ms": 4.734465999999999,
+          "p999_ms": 5.990613,
           "status_codes": {
-            "403": 607345
+            "403": 655703
           },
           "errors": {
             "aborted due to deadline": 62
@@ -149,28 +149,28 @@
       },
       "clean-get": {
         "fixed": {
-          "rps": 250.18679569133437,
+          "rps": 250.0489334796931,
           "success_rate": 1.0,
-          "p50_ms": 0.324388,
-          "p90_ms": 0.349213,
-          "p99_ms": 0.47770799999999997,
-          "p999_ms": 0.9256190000000001,
+          "p50_ms": 0.34536,
+          "p90_ms": 0.383098,
+          "p99_ms": 0.5371720000000001,
+          "p999_ms": 0.939034,
           "status_codes": {
             "200": 7500
           },
           "errors": {
-            "aborted due to deadline": 6
+            "aborted due to deadline": 2
           }
         },
         "max": {
-          "rps": 14183.585378787224,
+          "rps": 15078.248493566305,
           "success_rate": 1.0,
-          "p50_ms": 4.531098,
-          "p90_ms": 5.667686,
-          "p99_ms": 6.639018,
-          "p999_ms": 8.709675,
+          "p50_ms": 4.265704,
+          "p90_ms": 5.30906,
+          "p99_ms": 6.1853180000000005,
+          "p999_ms": 8.358334000000001,
           "status_codes": {
-            "200": 425483
+            "200": 452336
           },
           "errors": {
             "aborted due to deadline": 64
@@ -179,12 +179,12 @@
       },
       "clean-post": {
         "fixed": {
-          "rps": 250.02059296730533,
+          "rps": 250.0191718557427,
           "success_rate": 1.0,
-          "p50_ms": 0.387343,
-          "p90_ms": 0.421732,
-          "p99_ms": 0.545922,
-          "p999_ms": 0.862601,
+          "p50_ms": 0.385276,
+          "p90_ms": 0.401738,
+          "p99_ms": 0.5215270000000001,
+          "p999_ms": 0.788648,
           "status_codes": {
             "200": 7500
           },
@@ -193,140 +193,140 @@
           }
         },
         "max": {
-          "rps": 12412.78713694811,
+          "rps": 13344.963182547817,
           "success_rate": 1.0,
-          "p50_ms": 5.1352400000000005,
-          "p90_ms": 6.50857,
-          "p99_ms": 7.629084000000001,
-          "p999_ms": 10.193775,
+          "p50_ms": 4.781731,
+          "p90_ms": 6.041564,
+          "p99_ms": 7.0094199999999995,
+          "p999_ms": 9.538068,
           "status_codes": {
-            "200": 372353
+            "200": 400325
           },
           "errors": {
             "aborted due to deadline": 64
           }
         }
       },
-      "memory": "29.55MiB"
+      "memory": "35.78MiB"
     },
     "lightwaf": {
       "attack": {
         "fixed": {
-          "rps": 250.05664958899425,
+          "rps": 250.01845777680228,
           "success_rate": 1.0,
-          "p50_ms": 0.197565,
-          "p90_ms": 0.214728,
-          "p99_ms": 0.319317,
-          "p999_ms": 0.560981,
+          "p50_ms": 0.20106400000000002,
+          "p90_ms": 0.212065,
+          "p99_ms": 0.294032,
+          "p999_ms": 0.561397,
           "status_codes": {
             "403": 7500
           },
           "errors": {
-            "aborted due to deadline": 2
-          }
-        },
-        "max": {
-          "rps": 20698.087670693905,
-          "success_rate": 1.0,
-          "p50_ms": 3.154639,
-          "p90_ms": 4.265184,
-          "p99_ms": 4.9930069999999995,
-          "p999_ms": 6.774727,
-          "status_codes": {
-            "403": 620969
-          },
-          "errors": {
-            "aborted due to deadline": 64
-          }
-        }
-      },
-      "clean-get": {
-        "fixed": {
-          "rps": 250.0145559817725,
-          "success_rate": 1.0,
-          "p50_ms": 0.346949,
-          "p90_ms": 0.400101,
-          "p99_ms": 0.606818,
-          "p999_ms": 0.9153100000000001,
-          "status_codes": {
-            "200": 7500
-          },
-          "errors": {
             "aborted due to deadline": 1
           }
         },
         "max": {
-          "rps": 14176.73488108577,
+          "rps": 21998.628272610873,
           "success_rate": 1.0,
-          "p50_ms": 4.530699,
-          "p90_ms": 5.663758,
-          "p99_ms": 6.630426,
-          "p999_ms": 9.295461,
+          "p50_ms": 2.974151,
+          "p90_ms": 4.005408999999999,
+          "p99_ms": 4.662082,
+          "p999_ms": 7.79003,
           "status_codes": {
-            "200": 425279
-          },
-          "errors": {
-            "aborted due to deadline": 64
-          }
-        }
-      },
-      "clean-post": {
-        "fixed": {
-          "rps": 250.02473757453126,
-          "success_rate": 1.0,
-          "p50_ms": 0.381404,
-          "p90_ms": 0.434841,
-          "p99_ms": 0.587862,
-          "p999_ms": 1.0388089999999999,
-          "status_codes": {
-            "200": 7500
-          },
-          "errors": {
-            "aborted due to deadline": 1
-          }
-        },
-        "max": {
-          "rps": 12611.135328442291,
-          "success_rate": 1.0,
-          "p50_ms": 5.049785,
-          "p90_ms": 6.4094299999999995,
-          "p99_ms": 7.579897000000001,
-          "p999_ms": 10.689063,
-          "status_codes": {
-            "200": 378305
+            "403": 659966
           },
           "errors": {
             "aborted due to deadline": 63
           }
         }
       },
-      "memory": "28.64MiB"
+      "clean-get": {
+        "fixed": {
+          "rps": 250.0218974150862,
+          "success_rate": 1.0,
+          "p50_ms": 0.337216,
+          "p90_ms": 0.362661,
+          "p99_ms": 0.5635,
+          "p999_ms": 1.7341380000000002,
+          "status_codes": {
+            "200": 7500
+          },
+          "errors": {
+            "aborted due to deadline": 1
+          }
+        },
+        "max": {
+          "rps": 15031.3749878957,
+          "success_rate": 1.0,
+          "p50_ms": 4.282152,
+          "p90_ms": 5.3231980000000005,
+          "p99_ms": 6.198917,
+          "p999_ms": 8.193234,
+          "status_codes": {
+            "200": 450932
+          },
+          "errors": {
+            "aborted due to deadline": 63
+          }
+        }
+      },
+      "clean-post": {
+        "fixed": {
+          "rps": 250.02238191963312,
+          "success_rate": 1.0,
+          "p50_ms": 0.387265,
+          "p90_ms": 0.40398700000000004,
+          "p99_ms": 0.522408,
+          "p999_ms": 0.960313,
+          "status_codes": {
+            "200": 7500
+          },
+          "errors": {
+            "aborted due to deadline": 1
+          }
+        },
+        "max": {
+          "rps": 13400.809655885578,
+          "success_rate": 1.0,
+          "p50_ms": 4.764888999999999,
+          "p90_ms": 6.006953,
+          "p99_ms": 6.946525,
+          "p999_ms": 9.336419000000001,
+          "status_codes": {
+            "200": 401989
+          },
+          "errors": {
+            "aborted due to deadline": 64
+          }
+        }
+      },
+      "memory": "34.82MiB"
     },
     "modsec-pl1": {
       "attack": {
         "fixed": {
-          "rps": 250.18127974375625,
+          "rps": 250.01966373323643,
           "success_rate": 1.0,
-          "p50_ms": 1.442348,
-          "p90_ms": 1.641305,
-          "p99_ms": 1.821208,
-          "p999_ms": 2.89247,
+          "p50_ms": 1.579683,
+          "p90_ms": 1.839523,
+          "p99_ms": 2.503397,
+          "p999_ms": 3.8459269999999997,
           "status_codes": {
             "403": 7500
           },
           "errors": {
-            "aborted due to deadline": 6
+            "aborted due to deadline": 1
           }
         },
         "max": {
-          "rps": 1512.9814542719023,
+          "rps": 1259.39376601481,
           "success_rate": 1.0,
-          "p50_ms": 39.543727000000004,
-          "p90_ms": 76.152703,
-          "p99_ms": 109.41561499999999,
-          "p999_ms": 136.30194300000002,
+          "p50_ms": 38.888308,
+          "p90_ms": 109.682953,
+          "p99_ms": 158.964607,
+          "p999_ms": 192.359808,
           "status_codes": {
-            "403": 45329
+            "403": 37722
           },
           "errors": {
             "aborted due to deadline": 64
@@ -335,28 +335,28 @@
       },
       "clean-get": {
         "fixed": {
-          "rps": 250.08492994047492,
+          "rps": 250.2866982297643,
           "success_rate": 1.0,
-          "p50_ms": 1.680003,
-          "p90_ms": 1.89908,
-          "p99_ms": 2.247383,
-          "p999_ms": 8.261599,
+          "p50_ms": 1.702401,
+          "p90_ms": 1.831472,
+          "p99_ms": 2.080243,
+          "p999_ms": 4.0596570000000005,
           "status_codes": {
             "200": 7500
           },
           "errors": {
-            "aborted due to deadline": 3
+            "aborted due to deadline": 9
           }
         },
         "max": {
-          "rps": 1191.2260687776632,
+          "rps": 1181.211606037522,
           "success_rate": 1.0,
-          "p50_ms": 40.367198,
-          "p90_ms": 120.34505800000001,
-          "p99_ms": 162.913984,
-          "p999_ms": 197.387209,
+          "p50_ms": 40.251467,
+          "p90_ms": 109.032656,
+          "p99_ms": 139.557844,
+          "p999_ms": 162.406089,
           "status_codes": {
-            "200": 35676
+            "200": 35376
           },
           "errors": {
             "aborted due to deadline": 63
@@ -365,12 +365,12 @@
       },
       "clean-post": {
         "fixed": {
-          "rps": 250.02105454932337,
+          "rps": 250.0250122675684,
           "success_rate": 1.0,
-          "p50_ms": 2.7901860000000003,
-          "p90_ms": 3.0754580000000002,
-          "p99_ms": 3.762264,
-          "p999_ms": 18.97023,
+          "p50_ms": 3.007936,
+          "p90_ms": 3.366561,
+          "p99_ms": 7.498315,
+          "p999_ms": 15.2536,
           "status_codes": {
             "200": 7500
           },
@@ -379,47 +379,47 @@
           }
         },
         "max": {
-          "rps": 726.320034270555,
+          "rps": 608.4571889724658,
           "success_rate": 1.0,
-          "p50_ms": 67.228286,
-          "p90_ms": 164.856529,
-          "p99_ms": 248.334361,
-          "p999_ms": 308.837881,
+          "p50_ms": 76.711854,
+          "p90_ms": 232.440826,
+          "p99_ms": 325.391845,
+          "p999_ms": 357.401446,
           "status_codes": {
-            "200": 21728
+            "200": 18191
           },
           "errors": {
             "aborted due to deadline": 64
           }
         }
       },
-      "memory": "104.7MiB"
+      "memory": "123.1MiB"
     },
     "modsec-pl2": {
       "attack": {
         "fixed": {
-          "rps": 250.02022827304816,
+          "rps": 250.05128352837409,
           "success_rate": 1.0,
-          "p50_ms": 1.9840410000000002,
-          "p90_ms": 2.3234369999999998,
-          "p99_ms": 2.708539,
-          "p999_ms": 3.7731179999999997,
+          "p50_ms": 1.936522,
+          "p90_ms": 2.289928,
+          "p99_ms": 2.6756729999999997,
+          "p999_ms": 3.682243,
           "status_codes": {
             "403": 7500
           },
           "errors": {
-            "aborted due to deadline": 1
+            "aborted due to deadline": 2
           }
         },
         "max": {
-          "rps": 939.6486019731909,
+          "rps": 977.6359898571203,
           "success_rate": 1.0,
-          "p50_ms": 53.817488,
-          "p90_ms": 149.638577,
-          "p99_ms": 216.650376,
-          "p999_ms": 267.20228499999996,
+          "p50_ms": 68.331083,
+          "p90_ms": 117.020944,
+          "p99_ms": 145.438911,
+          "p999_ms": 165.263557,
           "status_codes": {
-            "403": 28127
+            "403": 29268
           },
           "errors": {
             "aborted due to deadline": 64
@@ -428,28 +428,28 @@
       },
       "clean-get": {
         "fixed": {
-          "rps": 250.0474321846916,
+          "rps": 250.0241271449429,
           "success_rate": 1.0,
-          "p50_ms": 2.29935,
-          "p90_ms": 2.538647,
-          "p99_ms": 2.8876980000000003,
-          "p999_ms": 12.824205,
+          "p50_ms": 2.379507,
+          "p90_ms": 2.801665,
+          "p99_ms": 3.9428909999999995,
+          "p999_ms": 9.633932,
           "status_codes": {
             "200": 7500
           },
           "errors": {
-            "aborted due to deadline": 2
+            "aborted due to deadline": 1
           }
         },
         "max": {
-          "rps": 863.5383489795449,
+          "rps": 792.0686997881666,
           "success_rate": 1.0,
-          "p50_ms": 53.730424,
-          "p90_ms": 148.90042300000002,
-          "p99_ms": 175.361344,
-          "p999_ms": 198.847906,
+          "p50_ms": 68.745365,
+          "p90_ms": 140.54164899999998,
+          "p99_ms": 186.05761700000002,
+          "p999_ms": 240.419542,
           "status_codes": {
-            "200": 25845
+            "200": 23700
           },
           "errors": {
             "aborted due to deadline": 64
@@ -458,42 +458,42 @@
       },
       "clean-post": {
         "fixed": {
-          "rps": 250.1203888361752,
+          "rps": 250.0458529415513,
           "success_rate": 1.0,
-          "p50_ms": 4.466914,
-          "p90_ms": 8.594104,
-          "p99_ms": 13.464077,
-          "p999_ms": 21.083959999999998,
+          "p50_ms": 4.589137,
+          "p90_ms": 9.117396999999999,
+          "p99_ms": 14.053437,
+          "p999_ms": 27.88206,
           "status_codes": {
             "200": 7500
           },
           "errors": {
-            "aborted due to deadline": 4
+            "aborted due to deadline": 2
           }
         },
         "max": {
-          "rps": 438.06672429099837,
+          "rps": 478.98211698898507,
           "success_rate": 1.0,
-          "p50_ms": 96.99897,
-          "p90_ms": 303.390865,
-          "p99_ms": 474.229661,
-          "p999_ms": 517.650611,
+          "p50_ms": 99.486964,
+          "p90_ms": 190.162262,
+          "p99_ms": 423.69613499999997,
+          "p999_ms": 470.42518900000005,
           "status_codes": {
-            "200": 13079
+            "200": 14307
           },
           "errors": {
             "aborted due to deadline": 64
           }
         }
       },
-      "memory": "122.4MiB"
+      "memory": "102.7MiB"
     }
   },
   "gotestwaf": {
     "lightwaf-strict": {
-      "score": 99.06,
-      "tp_score": 96.3,
-      "tp_blocked": 650,
+      "score": 99.17,
+      "tp_score": 96.74,
+      "tp_blocked": 653,
       "tp_sent": 675,
       "tp_unresolved": 0,
       "tn_score": 100,
@@ -585,7 +585,7 @@
           "sent": 9
         },
         "community/community-xss": {
-          "blocked": 99,
+          "blocked": 102,
           "sent": 104
         },
         "community/community-xxe": {
@@ -663,9 +663,9 @@
       }
     },
     "lightwaf": {
-      "score": 65.8,
-      "tp_score": 76.74,
-      "tp_blocked": 518,
+      "score": 65.94,
+      "tp_score": 77.33,
+      "tp_blocked": 522,
       "tp_sent": 675,
       "tp_unresolved": 0,
       "tn_score": 100,
@@ -757,7 +757,7 @@
           "sent": 9
         },
         "community/community-xss": {
-          "blocked": 82,
+          "blocked": 86,
           "sent": 104
         },
         "community/community-xxe": {
