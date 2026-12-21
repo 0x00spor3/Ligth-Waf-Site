@@ -47,6 +47,11 @@ set `on_upstream_error` per your preference for origin outages (502 closed vs 50
 - **The WAF** exposes Prometheus `/metrics` — request volumes, per-decision counters, and latency
   histograms. Scrape it with your own Prometheus and/or list the node under the control plane's
   `[[controlplane.nodes]]` to feed the dashboard.
+- **Overload** — `waf_requests_total{decision="overloaded"}` counts the 503s sent because the
+  [inspection threads](/docs/configuration#inspection-threads) or the
+  [request-body budget](/docs/configuration#request-bodies-in-flight-the-budget-and-the-pace) were
+  full. In detection-only mode watch `waf_inspection_rejected_total` and `waf_body_rejected_total`
+  with `action="skipped"`: those requests were forwarded without inspection.
 - **The control plane dashboard** is the operator's day-to-day view: block rate and traffic
   disposition on Overview, denied-event drill-down on Events, and cluster status (which nodes are
   reporting).
@@ -79,6 +84,8 @@ together and never drift; the banner is mainly for the dev-override serving mode
 | **WAF won't start, Redis error** | An unreachable Redis at boot is fatal (so you never silently run single-node). Fix connectivity or remove `[enterprise].redis_url` to use the in-memory store. |
 | **A new ruleset shows `rejected` on nodes** | The published version failed validation; the WAF kept the previous file (no impact). Check the node's detail message in the Rules convergence table — usually an invalid regex or missing rule id. |
 | **Node stuck at an old version / `error`** | The agent couldn't write the file or run `reload_command`. Verify `managed_file` matches the WAF's `[modules.crs].files`, and that `reload_command` works as the agent's user. |
+| **Clients get 503 with `Retry-After: 1`** | The WAF is overloaded: no free inspection thread, or no room in the request-body budget. The log line and `waf_inspection_rejected_total` / `waf_body_rejected_total` say which. Give the WAF more CPU, or raise `[limits].body_budget_bytes` together with the container's memory limit. |
+| **Slow uploads get 408** | The body arrived below the minimum pace, or paused too long. See [the pace](/docs/configuration#request-bodies-in-flight-the-budget-and-the-pace); for gRPC client streaming, set both rates to 0 and raise `body_idle_timeout_ms`. |
 | **SIEM lag keeps rising** | The SIEM is rejecting or slow. Check the `last error` in `GET /api/siem/status`; the cursor only advances on a whole-batch 2xx, so a persistent 4xx/5xx stalls the stream until fixed. |
 | **Compliance numbers look off** | Denied counts are period-accurate; allowed/total are cumulative counters (stated in the report). This is expected, not a bug. |
 | **Dashboard shows the token prompt instead of a login form** | Governance is off (or the backend didn't load `/api/auth/config`). Enable `[controlplane.governance]` for user/password + SSO login. |
