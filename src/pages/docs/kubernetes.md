@@ -40,13 +40,13 @@ later):
 
 ```sh
 # 1. Control plane (managed Postgres in prod; bundled shown for a quick start):
-helm install waf-cp oci://ghcr.io/0x00spor3/charts/waf-controlplane --version 1.0.9 \
+helm install waf-cp oci://ghcr.io/0x00spor3/charts/waf-controlplane --version 1.0.10 \
   -n waf --create-namespace \
   --set postgres.bundled.enabled=true \
   --set secrets.apiToken=<ingest-token>
 
 # 2. The WAF in front of your app:
-helm install myapp-waf oci://ghcr.io/0x00spor3/charts/waf --version 1.0.9 \
+helm install myapp-waf oci://ghcr.io/0x00spor3/charts/waf --version 1.0.10 \
   -n prod --create-namespace \
   --set waf.backend=http://myapp.prod.svc.cluster.local:8080
 ```
@@ -106,6 +106,16 @@ The chart ships the WAF metrics ABI (`waf_up`, `waf_requests_total{decision}`,
 `waf_request_duration_seconds`) as a `PodMonitor` + `PrometheusRule` and a Grafana dashboard
 (`metrics.podMonitor.enabled`, `metrics.prometheusRule.enabled`, `metrics.grafanaDashboard.enabled`).
 Labels are deliberately low-cardinality — no path/IP/rule labels.
+
+The dashboard and the rules also cover overload: requests refused because the
+[inspection threads](/docs/configuration#inspection-threads) or the
+[request-body budget](/docs/configuration#request-bodies-in-flight-the-budget-and-the-pace) are full,
+and requests forwarded uninspected for the same reason in detection-only mode. Thresholds are under
+`metrics.prometheusRule` in the chart's values.
+
+The body budget is sized from the container's memory limit, so set one. A small container can still be
+killed by a few hundred connections that hold large bodies: limit connections on the load balancer in
+front of the WAF.
 
 ## Security & lifecycle posture
 

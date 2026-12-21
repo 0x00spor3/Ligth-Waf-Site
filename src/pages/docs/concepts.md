@@ -61,6 +61,10 @@ A finished request carries one verdict. The ones you will see in the dashboard a
 | `blocked` | score crossed the threshold; the request was denied (403) |
 | `rejected` | denied on a **structural** rule before scoring — malformed framing, an oversized body, an illegal HTTP construct (returns 400/413/etc.) |
 
+A request can also be refused for a reason that says nothing about its content: an overloaded WAF in
+blocking mode answers 503 rather than forward a request it could not inspect, and a request body that
+arrives too slowly gets a 408 (see [request limits](/docs/configuration#request-limits)).
+
 `blocked` and `rejected` are the two *denied* outcomes. The control plane stores every denied event
 (with its score breakdown); allowed traffic is counted but not stored per-request.
 
@@ -70,7 +74,8 @@ The `[waf].mode` switch decides whether the WAF enforces or only observes:
 
 - **`blocking`** (recommended for production) — denied verdicts return an error to the client.
 - **`detection-only`** — nothing is blocked; verdicts are computed and logged/exported but every
-  request is forwarded. Use this to tune a new ruleset against live traffic before enforcing.
+  request is forwarded. Under overload, some are forwarded without inspection, with a warning in the
+  log. Use this to tune a new ruleset against live traffic before enforcing.
 
 ## Resilience posture: what happens when *the WAF* is in trouble
 

@@ -20,6 +20,7 @@ const beyond = [
   { t: "L7 rate limiting", d: "A per-client token bucket at connection time; block with 429 or add to the anomaly score." },
   { t: "Client-IP resolution", d: "Trusted-proxy / X-Forwarded-For handling, resolved once and fail-safe: unconfigured means un-spoofable." },
   { t: "Request limits", d: "Structural caps on body, headers, params, cookies and JSON depth — oversized or malformed requests are rejected." },
+  { t: "Overload protection", d: "Large requests are inspected on their own threads, and a memory budget bounds the request bodies in flight. When full, a blocking WAF answers 503 — it never forwards uninspected." },
   { t: "Resilience posture", d: "Explicit fail-open / fail-closed policy per scenario: upstream error, module panic, bad reload, parser limit." },
   { t: "Hot reload", d: "SIGHUP re-reads the config with validate-then-swap — a bad reload keeps the last-good config running." },
 ];
@@ -156,7 +157,7 @@ const beyond = [
         <div class="perf-points">
           <div class="feature">
             <h3>A fast path for benign traffic</h3>
-            <p>A <span class="mono">RegexSet</span> content prefilter lets clean requests skip the heavy per-rule matching — only suspicious input pays for full inspection.</p>
+            <p>A content prefilter built from the rules themselves lets clean requests skip the heavy per-rule matching — only suspicious input pays for full inspection.</p>
           </div>
           <div class="feature">
             <h3>Rust, async, no GC</h3>
