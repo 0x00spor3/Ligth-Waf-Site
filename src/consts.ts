@@ -3,7 +3,7 @@
 // Shared site constants. Light WAF is one open-source repository (Apache-2.0): the core and the
 // at-scale components live in the same workspace and ship on the same version.
 
-export const VERSION = "1.0.10";
+export const VERSION = "1.0.11";
 
 export const REPO = "https://github.com/0x00spor3/Light-WAF";
 /** A file on the default branch of the repository. */
@@ -87,6 +87,6 @@ export const COMPONENT_CRATES: Crate[] = [
   crate("waf-threatintel", "IP reputation module and the single-writer threat-intel feed."),
   crate("waf-crs-curated", "Curated SecRule content: CVE, application and evasion signatures."),
   crate("waf-schema-enforcement", "GraphQL, gRPC and OpenAPI schema enforcement, and bot detection."),
-  crate("waf-wasm-signing", "Minisign verification of WASM plugins before they load."),
+  crate("waf-wasm-signing", "Minisign verification (Ed25519 or SLH-DSA) of WASM plugins before they load."),
   crate("waf-capture", "Off-path capture of full denied requests for the drill-down."),
 ];

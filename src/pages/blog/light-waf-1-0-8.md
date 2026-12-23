@@ -124,13 +124,13 @@ The full list is in the [CHANGELOG](https://github.com/0x00spor3/Light-WAF/blob/
 
 ## Upgrading
 
-1.0.10 is already out, and it is a security release too: [read about it](/blog/light-waf-1-0-10) and
+1.0.11 is already out, and it is a security release too: [read about it](/blog/light-waf-1-0-11) and
 upgrade straight to it.
 
 ```sh
-cargo install waf-proxy --version 1.0.10     # or bump the crates you depend on
-docker pull ghcr.io/0x00spor3/waf-enterprise:1.0.10
-helm upgrade myapp-waf oci://ghcr.io/0x00spor3/charts/waf --version 1.0.10
+cargo install waf-proxy --version 1.0.11     # or bump the crates you depend on
+docker pull ghcr.io/0x00spor3/waf-enterprise:1.0.11
+helm upgrade myapp-waf oci://ghcr.io/0x00spor3/charts/waf --version 1.0.11
 ```
 
 There are no migrations and no configuration changes. If you had excluded `sqli-tautology-or` or

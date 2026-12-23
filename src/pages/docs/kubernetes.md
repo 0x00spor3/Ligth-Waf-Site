@@ -40,13 +40,13 @@ later):
 
 ```sh
 # 1. Control plane (managed Postgres in prod; bundled shown for a quick start):
-helm install waf-cp oci://ghcr.io/0x00spor3/charts/waf-controlplane --version 1.0.10 \
+helm install waf-cp oci://ghcr.io/0x00spor3/charts/waf-controlplane --version 1.0.11 \
   -n waf --create-namespace \
   --set postgres.bundled.enabled=true \
   --set secrets.apiToken=<ingest-token>
 
 # 2. The WAF in front of your app:
-helm install myapp-waf oci://ghcr.io/0x00spor3/charts/waf --version 1.0.10 \
+helm install myapp-waf oci://ghcr.io/0x00spor3/charts/waf --version 1.0.11 \
   -n prod --create-namespace \
   --set waf.backend=http://myapp.prod.svc.cluster.local:8080
 ```
@@ -123,6 +123,9 @@ front of the WAF.
   `RuntimeDefault`.
 - Graceful shutdown: on `SIGTERM` the health endpoint's `/readyz` flips to `503` so Kubernetes stops
   routing while in-flight requests drain (with a `preStop` grace as backup).
+- Open files: a pod cannot set its own limit, it comes from the node's container runtime. The WAF logs
+  the limit it got at startup; see
+  [Open files and connections](/docs/operations#open-files-and-connections).
 - `NetworkPolicy`, `HPA`, and `PDB` are available (off by default) for a default-deny, autoscaled,
   disruption-budgeted posture.
 

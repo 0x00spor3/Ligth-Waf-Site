@@ -209,7 +209,7 @@ h2_max_concurrent_streams    = 100       # per h2 connection
     what it received, so it needs new room as it reads, and `body_budget_wait_ms` counts over the
     whole body: in a budget kept full, a slow upload gets 503 for no room, whatever its rate
     (measured: 300 KB at 8, 16 and 40 KiB/s during the attack below, the attacker sending
-    2010 KiB/s, all 503 within 7 s). This is a known limit of 1.0.10. A
+    2010 KiB/s, all 503 within 7 s). This is a known limit. A
     higher pressure rate makes the attack dearer and cuts faster links under load; 0 turns it
     off.
   - **What it costs an attacker** (measured, 64 MiB budget, `max_body_size` 1 MiB, 64
@@ -250,8 +250,9 @@ h2_max_concurrent_streams    = 100       # per h2 connection
 - **Connections.** `header_read_timeout_ms` closes an HTTP/1 connection whose request head is not
   complete in time (slowloris), and a keep-alive connection idle for as long between two requests.
   `h2_max_concurrent_streams` is announced to h2 clients (RFC 9113 recommends at least 100); it is
-  fixed at startup. A connection that sends nothing at all, an unfinished TLS handshake and an idle
-  h2 connection are not timed out yet.
+  fixed at startup. A cleartext connection that sends nothing at all is closed by the same timeout.
+  An unfinished TLS handshake and an idle h2 connection are not timed out yet. Each connection also
+  takes a file descriptor: see [Open files and connections](/docs/operations#open-files-and-connections).
 - Metrics: `waf_body_budget_bytes`, `waf_body_budget_in_use_bytes`,
   `waf_body_rejected_total{reason="budget|client_share|min_rate|idle|first_byte|pressure", action="rejected|skipped"}`;
   the 503s count as `waf_requests_total{decision="overloaded"}`, the 408s as `bad_request`.
