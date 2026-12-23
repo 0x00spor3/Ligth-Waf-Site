@@ -18,7 +18,7 @@ const scale = [
   { t: "Managed ACME TLS", d: "Hitless certificate issuance and rotation (TLS-ALPN-01 or DNS-01 wildcards), coordinated across nodes so one issues for the cluster. Plus mutual TLS." },
   { t: "Curated rules", d: "A maintained pack of high-signal content — Log4Shell, Spring4Shell, cloud-metadata SSRF, CISA-KEV CVEs — on top of the CRS engine." },
   { t: "Schema enforcement", d: "Validate every GraphQL, gRPC and REST request against your app's real schema or OpenAPI spec; a route or field the real client never sends is a probing signal." },
-  { t: "Bot detection & signed plugins", d: "Flag clients that impersonate a browser, and gate your own WASM modules behind a detached minisign signature — a plugin that fails verification never loads." },
+  { t: "Bot detection & signed plugins", d: "Flag clients that impersonate a browser, and gate your own WASM modules behind a detached minisign signature, Ed25519 or post-quantum SLH-DSA — a plugin that fails verification never loads." },
 ];
 
 const operate = [
